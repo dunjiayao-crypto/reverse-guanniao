@@ -1,0 +1,1 @@
+fetch("https://www.birdreport.cn/assets/js/common/commutil.js").then(r=>r.text())

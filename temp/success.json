@@ -1,0 +1,1 @@
+{"title":"birdreport.cn 五页爬取全链路验证成功","text":"PoW验证码:gen-code→sha256挖矿(4任务)→check换ticket全部通过;search请求:RSA信封+MD5签名实测通过(HTTP 200 code=0 count=1603066);AES-256-CBC真实密钥(C8EB...601C/55DD...1A67)解密5页各20条,serialId唯一性100/100,main.py退出码0;浏览器现场已清理恢复(翻页功能正常)","next":"交付核验verify_delivery.py后归档踩坑经验"}

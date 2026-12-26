@@ -1,0 +1,207 @@
+{
+  "checker": "fixed-environment-cross-runtime",
+  "version": 1,
+  "target": "43C0E473493476344D4BDB99993C452A",
+  "fixture": "D:\\admin\\OneDriver\\OneDrive\\Desktop\\土五研究院\\reverse-together\\技能逆向测试\\b\\观鸟\\temp\\fixed-fixture.json",
+  "passed": true,
+  "nodeSucceeded": true,
+  "browserSucceeded": true,
+  "baselineMatches": true,
+  "baselineDifferences": [],
+  "outputsEqual": true,
+  "randomCallsEqual": true,
+  "randomBytesEqual": true,
+  "noUncontrolledInputs": true,
+  "fixed": {
+    "epochMs": 1798219690072,
+    "performanceNowMs": 767585.3000000119,
+    "timezone": "Asia/Shanghai",
+    "randomSeed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+  },
+  "node": {
+    "output": {
+      "aesPlainSha256": "245ece8c8ea487be96ffc1cf345350aa73bdddbdd4e867603ae5507921fdfc3f",
+      "aesPlainUtf8Len": 7570,
+      "clock": {
+        "epochMs": 1798219690072,
+        "timezone": "Asia/Shanghai"
+      },
+      "powHashHex": "e4524572472ba14f1edee16dd15b21a85ad52771e4473d766946816063b7d67e",
+      "powHit": true,
+      "rsaCipherHex": "0ce84a3b4a032596655078cdbe303d4f4f73edb5fbc9c2cd9a3fb5fd6d6f8bde82a8a5c9b298f17a3dc723b2efbc4e2e504ccfbdb64a2926b5265888bb514c8406eccac7f467346649cce204c007cac5badb638526ed8b853c1e1f6bf3faee33419d4c672e5961724f44e56f38ff8e6f64a8a71c4f5b655876e36b29a3777b82",
+      "rsaEmHex": "000270f4013d52b6eb03da852e93256b5986b5d4883098bb7973bc5318cc66637a8404a6950a06d3e3308ad7d3606ef810eb124e3943404ca746a12c51c7bf7768390f8d842ac9cb62349779a7537a78327d545aaeb33b2d42c7d1dc3680a4b23628627e9db8007b226c696d6974223a223230222c2270616765223a2233227d",
+      "sign": "f1e2f337c457392f9dcbb168cd08b139"
+    },
+    "randomCalls": [
+      {
+        "source": "fixed.random.bytes",
+        "label": "pkcs1-ps",
+        "length": 100,
+        "offset": 0
+      }
+    ],
+    "randomBytesConsumed": 100,
+    "uncontrolled": []
+  },
+  "browserBaseline": {
+    "capturedAt": "2026-12-25T17:29:39.064Z",
+    "clock": {
+      "epochMs": 1798219779064,
+      "performanceNowMs": 856577.700000003,
+      "timeOrigin": 1798218922487
+    },
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "location": {
+      "origin": "https://www.birdreport.cn",
+      "protocol": "https:",
+      "host": "www.birdreport.cn",
+      "pathname": "/home/activity/page.html"
+    },
+    "navigator": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+      "appVersion": "5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+      "platform": "Win32",
+      "vendor": "Google Inc.",
+      "language": "zh-CN",
+      "languages": [
+        "zh-CN",
+        "zh"
+      ],
+      "hardwareConcurrency": 8,
+      "deviceMemory": 8,
+      "maxTouchPoints": 10,
+      "webdriver": false,
+      "cookieEnabled": true,
+      "onLine": true,
+      "pdfViewerEnabled": true,
+      "userAgentData": {
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "140"
+          },
+          {
+            "brand": "Not=A?Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "140"
+          }
+        ],
+        "mobile": false,
+        "platform": "Windows"
+      },
+      "userAgentDataHighEntropy": {
+        "architecture": "x86",
+        "bitness": "64",
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "140"
+          },
+          {
+            "brand": "Not=A?Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "140"
+          }
+        ],
+        "fullVersionList": [
+          {
+            "brand": "Chromium",
+            "version": "140.0.7339.133"
+          },
+          {
+            "brand": "Not=A?Brand",
+            "version": "24.0.0.0"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "140.0.7339.133"
+          }
+        ],
+        "mobile": false,
+        "model": "",
+        "platform": "Windows",
+        "platformVersion": "19.0.0",
+        "uaFullVersion": "140.0.7339.133",
+        "wow64": false
+      }
+    },
+    "screen": {
+      "width": 1536,
+      "height": 864,
+      "availWidth": 1536,
+      "availHeight": 816,
+      "availLeft": 1536,
+      "availTop": 0,
+      "colorDepth": 24,
+      "pixelDepth": 24
+    },
+    "window": {
+      "innerWidth": 1062,
+      "innerHeight": 722,
+      "outerWidth": 1077,
+      "outerHeight": 817,
+      "devicePixelRatio": 1.25,
+      "screenX": 1659,
+      "screenY": 0
+    },
+    "document": {
+      "title": "中国观鸟记录中心 - 记录查询",
+      "referrer": "",
+      "readyState": "complete",
+      "visibilityState": "visible",
+      "characterSet": "UTF-8",
+      "htmlLength": 62101,
+      "elementCount": 590
+    },
+    "storage": {
+      "localStorage": {
+        "entryCount": 3
+      },
+      "sessionStorage": {
+        "entryCount": 4
+      }
+    }
+  },
+  "browser": {
+    "output": {
+      "aesPlainSha256": "245ece8c8ea487be96ffc1cf345350aa73bdddbdd4e867603ae5507921fdfc3f",
+      "aesPlainUtf8Len": 7570,
+      "clock": {
+        "epochMs": 1798219690072,
+        "timezone": "Asia/Shanghai"
+      },
+      "powHashHex": "e4524572472ba14f1edee16dd15b21a85ad52771e4473d766946816063b7d67e",
+      "powHit": true,
+      "rsaCipherHex": "0ce84a3b4a032596655078cdbe303d4f4f73edb5fbc9c2cd9a3fb5fd6d6f8bde82a8a5c9b298f17a3dc723b2efbc4e2e504ccfbdb64a2926b5265888bb514c8406eccac7f467346649cce204c007cac5badb638526ed8b853c1e1f6bf3faee33419d4c672e5961724f44e56f38ff8e6f64a8a71c4f5b655876e36b29a3777b82",
+      "rsaEmHex": "000270f4013d52b6eb03da852e93256b5986b5d4883098bb7973bc5318cc66637a8404a6950a06d3e3308ad7d3606ef810eb124e3943404ca746a12c51c7bf7768390f8d842ac9cb62349779a7537a78327d545aaeb33b2d42c7d1dc3680a4b23628627e9db8007b226c696d6974223a223230222c2270616765223a2233227d",
+      "sign": "f1e2f337c457392f9dcbb168cd08b139"
+    },
+    "randomCalls": [
+      {
+        "source": "fixed.random.bytes",
+        "label": "pkcs1-ps",
+        "length": 100,
+        "offset": 0
+      }
+    ],
+    "randomBytesConsumed": 100,
+    "uncontrolled": []
+  },
+  "fixtureCoverage": {
+    "sensitiveValuesIncluded": false,
+    "cookieReadError": "",
+    "note": "Canvas/WebGL/Audio/Worker、跨进程状态、闭包状态及原生 SubtleCrypto 内部熵未由本快照固定。"
+  },
+  "limits": [
+    "结果只证明 adapter 本次执行路径及其显式环境夹具一致，不代表浏览器所有内部状态均已冻结。",
+    "Canvas/WebGL/Audio、Worker、闭包状态、浏览器内核私有状态需采集或单独适配。",
+    "原生 SubtleCrypto 隐藏随机量会被标为不可控并使比较失败。"
+  ]
+}

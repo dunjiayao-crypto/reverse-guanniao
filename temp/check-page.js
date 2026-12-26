@@ -1,0 +1,1 @@
+JSON.stringify({page: document.querySelector(".layui-laypage-curr em:last-child").textContent, rows: document.querySelectorAll(".layui-table-body tr").length})

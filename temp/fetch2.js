@@ -1,0 +1,1 @@
+fetch("https://www.birdreport.cn/assets/js/aes.util.js").then(r=>r.text())

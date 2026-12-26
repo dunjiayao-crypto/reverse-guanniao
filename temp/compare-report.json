@@ -1,0 +1,56 @@
+{
+  "title": "本地(Node/Python) 与浏览器 字节级对照报告",
+  "date": "2026-12-26T01:35:00+08:00",
+  "target": "https://www.birdreport.cn/home/activity/page.html (api.birdreport.cn)",
+  "browserPrimitives": {
+    "md5": "window.MD5 (md5.js)",
+    "sha256": "window.PowVerify.sha256Hex (pow-verify-tool.min.js)",
+    "aes": "window.BIRDREPORT_APIJS.decode (aes.util.js, CryptoJS AES-256-CBC/Pkcs7)",
+    "rsa": "new JSEncrypt().setPublicKey(<交付公钥串>).getKey().doPublic(new BigInteger(EMhex,16))"
+  },
+  "localPrimitives": {
+    "md5": "node:crypto createHash(md5)",
+    "sha256": "node:crypto createHash(sha256)",
+    "aes": "pycryptodome AES.MODE_CBC + unpad",
+    "rsa": "node:crypto publicEncrypt padding=RSA_NO_PADDING (手工固定EM)"
+  },
+  "cases": [
+    {
+      "id": "A-md5",
+      "input": "{\"limit\":\"20\",\"page\":\"3\"}0123456789abcdef0123456789abcdef1798218384000",
+      "inputLen": 70,
+      "browser": "f1e2f337c457392f9dcbb168cd08b139",
+      "local": "f1e2f337c457392f9dcbb168cd08b139",
+      "byteEqual": true
+    },
+    {
+      "id": "B-sha256-pow",
+      "input": "c04fc587e9a60cdf25772",
+      "note": "真实抓包挑战 POW_5c810d30d1f240db9c02f1d1dd75857c 任务0 的 salt+nonce",
+      "browser": "e4524572472ba14f1edee16dd15b21a85ad52771e4473d766946816063b7d67e",
+      "local": "e4524572472ba14f1edee16dd15b21a85ad52771e4473d766946816063b7d67e",
+      "byteEqual": true,
+      "note2": "hash 前缀 e452 即该任务 targetHex，前后闭环"
+    },
+    {
+      "id": "C-aes-same-ciphertext",
+      "input": "temp/debug-ct.txt 实抓密文 (Base64 10112 字符 / 7584 字节)",
+      "browserPlain": { "utf16Chars": 6324, "sha256": "245ece8c8ea487be96ffc1cf345350aa73bdddbdd4e867603ae5507921fdfc3f" },
+      "localPlain": { "utf8Bytes": 7570, "utf16Chars": 6324, "sha256": "245ece8c8ea487be96ffc1cf345350aa73bdddbdd4e867603ae5507921fdfc3f" },
+      "byteEqual": true
+    },
+    {
+      "id": "D-rsa-modexp-fixed-em",
+      "input": "EM=0002 || AB*100 || 00 || utf8('{\"limit\":\"20\",\"page\":\"3\"}') (128 bytes, PS 固定消除随机)",
+      "browser": "25830354b32f31ed929940e400d609ed5a3d83f68059fb2d169f02184277453cf44cf6dfb8026f6a1fb7ba36e98dda9639f0522ef9f0970551b3ac68edb07747c886a3199c2417e10d76833e2c71e3fc80d2e0ff6f49532220ff99f0817e40e1b6ebad77d3e14ac0e872e97272015f4ccc237754862123df24c366c45d418b2d",
+      "local": "25830354b32f31ed929940e400d609ed5a3d83f68059fb2d169f02184277453cf44cf6dfb8026f6a1fb7ba36e98dda9639f0522ef9f0970551b3ac68edb07747c886a3199c2417e10d76833e2c71e3fc80d2e0ff6f49532220ff99f0817e40e1b6ebad77d3e14ac0e872e97272015f4ccc237754862123df24c366c45d418b2d",
+      "byteEqual": true,
+      "note": "结论1: 模幂运算逐字节一致; 结论2: 数学上证明交付硬编码公钥与页面运行时公钥为同一模数(不同 n 不可能有相同幂结果); 生产请求密文因 PKCS#1v1.5 随机 PS 每次不同属预期, 服务端解密剥离 padding 不校验其内容"
+    }
+  ],
+  "allPassed": true,
+  "incidentLog": [
+    "首次 D 组 EM 误算 129 字节(明文 25 字符被当 24), 超出模长, 已修正 PS=100 重跑后对比",
+    "此前 README 中 AES 对照用的两份密文不同源, 本次以同一实抓密文重做, 明文字节一致"
+  ]
+}

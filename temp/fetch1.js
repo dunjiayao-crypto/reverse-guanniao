@@ -1,0 +1,1 @@
+fetch("https://www.birdreport.cn/assets/js/jqueryAjax.js").then(r=>r.text())

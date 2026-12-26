@@ -1,0 +1,1 @@
+fetch("https://www.birdreport.cn/assets/js/md5.js").then(r=>r.text())

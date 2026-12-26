@@ -1,0 +1,1 @@
+fetch("https://www.birdreport.cn/plugins/pow/js/pow-verify-tool.min.js").then(r=>r.text())
